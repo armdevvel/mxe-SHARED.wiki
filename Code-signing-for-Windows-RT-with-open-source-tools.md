@@ -135,10 +135,10 @@ Let's assume we have just built a relatively standalone target, and let it be `l
 ```
 $ cd ~/Code/mxe
 $ make lua
-$ ~/Code/build-osslsc/osslsigncode sign -certs mxe.crt -key mxe.key -n Lua -i http://github.com/armdevvel -in usr/armv7-w64-mingw32/bin/lua.exe -out ~/Downloads/lua.exe -ts 127.0.0.1:318
+$ ~/Code/build-osslsc/osslsigncode sign -certs ~/Sign/mxe.crt -key ~/Sign/mxe.key -n Lua -i http://github.com/armdevvel -in usr/armv7-w64-mingw32/bin/lua.exe -out ~/Downloads/lua.exe -ts 127.0.0.1:318
 ```
 
-It is alternatively possible to pass the entire credential store with `-pkcs12 mxe.p12 [-pass <pkcs12-password>]`.
+Alternatively, it is possible to pass the entire credential store with `-pkcs12 ~/Sign/mxe.p12 [-pass <pkcs12-password>]`.
 
 Note that we have to indicate the timestamp server port explicitly. We could have changed it to 1318 and saved a trip.(
 
