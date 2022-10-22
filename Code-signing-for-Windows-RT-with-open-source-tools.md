@@ -12,7 +12,7 @@ It is possible, however, to utilize alternative tools to render the build proces
 
 The following steps apply to Ubuntu 20.04 "Focal Fossa". The optional steps to monitor the timestamp server with a web browser are loosely specific to WSL2; the keyword, however, is "optional".
 
-## Steps
+## Setup
 
 ### Obtain a certificate
 
@@ -128,7 +128,7 @@ Success. Looks like no animal was harmed by relaxing the minor version.
 
 Now let's have fun.
 
-# How to use?
+## Signing
 
 Let's assume we have just built a relatively standalone target, and let it be `lua.exe`.
 
