@@ -168,6 +168,6 @@ eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 ## .NET
 
 * `SignTool`, a C#/.NET app, is available from: [https://forum.xda-developers.com/t/windows-rt-8-1-jailbreak-sign-tool.3228929/#post-87239669](https://forum.xda-developers.com/t/windows-rt-8-1-jailbreak-sign-tool.3228929/#post-87239669). It is hardcoded to use [http://timestamp.verisign.com/scripts/timstamp.dll](http://timestamp.verisign.com/scripts/timstamp.dll) as the TSA server, but it's possible to change that and rebuild (source code comes along with a precompiled app).
-* A C#/.NET implementation of a TSA responder is available at [https://github.com/Jemmy1228/TimeStampResponder-CSharp](https://github.com/Jemmy1228/TimeStampResponder-CSharp). We haven't evaluated it yet, but if it is functional and mature, together with `SignTool` they would make a complete in-place/on-device signing solution (since .NET runtime is a part of Windows RT).
+* A C#/.NET implementation of a secure timestamp server is available at [https://github.com/Jemmy1228/TimeStampResponder-CSharp](https://github.com/Jemmy1228/TimeStampResponder-CSharp). We haven't evaluated it yet, but if it is functional and mature, together with `SignTool` they would make a complete in-place/on-device signing solution (since .NET runtime is a part of Windows RT).
 
 At some point we may provide Mono build instructions for both tools. File an issue if you are interested in having them sooner than later.
