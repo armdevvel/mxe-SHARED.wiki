@@ -57,4 +57,4 @@ The macro links and installs the shared library — you don't need to issue a se
 
 ## Validity
 
-The information in this article was true as of commit `68cd8de8e5f92983099daba0f153508f41a5f875` ("Merge pull request #13").
+The information in this article was true as of commit `68cd8de8e5f92983099daba0f153508f41a5f875` (["Merge pull request #13"](https://github.com/armdevvel/mxe-SHARED/pull/13)).
