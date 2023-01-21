@@ -79,13 +79,13 @@ AUX scnlen 0x0 nreloc 0 nlnno 0 checksum 0x0 assoc 3 comdat 0
 [ 6](sec  1)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 __rt_udiv64
 ```
 
-Then add the following LDFLAGS to the component `$(MAKE)` call (adding to `./configure` seems redundant; adding to `$(MAKE) install`, if it's invoked separately, is redundant by definition):
+The (initial) fix would be to add the following LDFLAGS to the component `$(MAKE)` call (adding to `./configure` seems redundant; adding to `$(MAKE) install`, if the latter is invoked separately, is redundant by definition):
 
 ```
 LDFLAGS='`$(MXE_INTRINSIC_SH) aeabi_uldivmod.S.obj`'
 ```
 
-This is not the end of the story if the procedure in question calls another one from the runtime library. In that case, we will see another "undefined symbol" message. A repeated search produces the missing dependency object, `udivmoddi4.c.obj`.
+This is not the end of the story if the procedure in question calls another one residing in a different object file. In that case, we will see another "undefined symbol" message. A repeated search produces the missing dependency object, `udivmoddi4.c.obj`.
 
 ### Division builtins
 
