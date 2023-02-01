@@ -1,3 +1,18 @@
+# _Update (January 31, 2023)_
+
+Since commit `29e6b0cb30f16cb825e5dd9a7d760ef3efb9d141` ([pull request 22](https://github.com/armdevvel/mxe-SHARED/pull/22)) generation of self-signing certificates and signing of target code is automatic. Timestamping is implemented with a command line OpenSSL call (`openssl ts -reply` reading from stdin and writing to stdout). [A fork of osslsigncode](https://github.com/treeswift/osslsigncode) with command line TSA support is retrieved and built for the host configuration. The `snakeoil` component (similar to the alike-named package found in many Linux distros) is responsible for generating the private key, creating the CSR (certificate signing request) and approving it twice into two distinct certificates with `codeSigning` and `timeStamping` extended purposes. All installed target `*.exe` and `*.dll` binaries are thus signed, including the MinGW runtime itself (provided by `llvm-mingw`).
+
+To sign an arbitrary PE32 executable manually, run `./usr/bin/selfsign.sh <binary-path>` from the MXE root anytime after `snakeoil` is built.
+
+The following articles have been used in preparation of this solution:
+* [Setting up a Time Stamping Authority with OpenSSL](https://www.jimby.name/techbits/recent/openssl_tsa/)
+* [Trusted Timestamping (RFC 3161) in Digital Forensics](https://www.metaspike.com/trusted-timestamping-rfc-3161-digital-forensics/)
+* OpenSSL manual pages, particularly [openssl-req](https://www.openssl.org/docs/man1.0.2/man1/openssl-req.html), [openssl-ca](https://www.openssl.org/docs/man1.0.2/man1/openssl-ca.html) and [openssl-ts](https://www.openssl.org/docs/man1.0.2/man1/openssl-ts.html)
+
+See the below article for steps to sign PE32 code the original and manual way (e.g. if you must use original Windows SDK tools or their unmodified open source equivalents without Internet access).
+
+***
+
 # Why sign?
 
 While there are [exploits](https://jwa4.gitbook.io/windows/jailbreaks/umci-audit-mode) that allow running arbitrary (including unsigned) code on Windows RT, they are relatively intrusive. Compared to them, the [testsigning exploit](https://jwa4.gitbook.io/windows/jailbreaks/myriachan) can be applied irrespectively of the OS version, secure boot state and other exploits installed. It requires, however, that every binary (`exe` and `dll`) being loaded contained a digital signature. The trust chain does not matter (the certificate used to sign the code can be self-signed); however, a valid secure timestamp must be present.
