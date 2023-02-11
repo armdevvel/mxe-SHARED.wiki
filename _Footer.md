@@ -1,0 +1,1 @@
+Categories: [General](../wiki) | [Housekeeping](../wiki/Housekeeping) | [Component breeding tips](../wiki/Component-breeding-tips) | [Common build problems](../wiki/Common-build-problems) | [Bedtime reading](../wiki/Bedtime-reading)
