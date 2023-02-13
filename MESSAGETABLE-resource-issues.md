@@ -40,4 +40,4 @@ The Wine build has to run a full project-wide `./configure` pass; it's long, but
 
 ## Validity
 
-Wine tools are introduced by https://github.com/armdevvel/mxe-SHARED/pull/29 (commit `f094dac8f4fb0756324111f74cb3e6a24b7eba66`).
+Wine tools are introduced by [PR #29](../pull/29) (commit `f094dac8f4fb0756324111f74cb3e6a24b7eba66`).
