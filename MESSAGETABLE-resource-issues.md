@@ -32,6 +32,24 @@ iconv -f utf-16 -t utf-8 nssm.rc > nssm8.rc
 
 Then add `nssmwrc.o` to the linker command line. Since it's a solitary object file, no command line switches are needed.
 
+You may need to add (`-D`) other macro definitions, such as those from [VS_FIXEDFILEINFO structure (verrsrc.h)](https://learn.microsoft.com/en-us/windows/win32/api/verrsrc/ns-verrsrc-vs_fixedfileinfo) which `wrc` does not provide by default. E.g. if your RC file may contains the following section: 
+
+```
+    FILEVERSION NSSM_VERSIONINFO
+    PRODUCTVERSION NSSM_VERSIONINFO
+    FILEFLAGSMASK VS_FF_DEBUG | VS_FF_PRERELEASE
+#ifdef _DEBUG
+    FILEFLAGS NSSM_FILEFLAGS | VS_FF_DEBUG
+#else
+    FILEFLAGS NSSM_FILEFLAGS
+#endif
+    FILEOS VOS__WINDOWS32
+    FILETYPE VFT_APP
+    FILESUBTYPE 0x0L
+```
+
+-- set flags that apply (e.g. `VOS_WINDOWS32`) to their documented values and flags that don't apply (e.g. `VS_FF_DEBUG`) to 0.
+
 ## Implementation notes
 
 Depend on the `wine-tools` component (itself host-only).
