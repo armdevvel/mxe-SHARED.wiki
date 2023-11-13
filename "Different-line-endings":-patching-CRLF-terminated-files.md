@@ -44,6 +44,32 @@ Note that you don't want the "deltas" file to reside in `src` and have a `patch`
 
 (The particular patch above turned out to be responding to a false alarm and was eventually withdrawn, but hopefully you got the point.)
 
+### Another way to generate a selective [CR]LF patch
+
+Create a file consisting of a single CRLF line ending, e.g. in Notepad. Let's call it `cr.txt`.
+
+`hd cr.txt` will display `0d 0a` as its hexadecimal representation.
+
+Now truncate it to a single CR byte:
+```
+truncate --size 1 cr.txt
+```
+
+Create the patch the regular way. Make sure it's opened in LF mode in the editor (e.g. VSCode).
+Choose a character that does NOT appear in the patch file. It can be some special character like the tilde `~`, or a non-ASCII character from a non-English alphabet. The following example assumes that it's a tilde.
+
+Append the chosen character to the lines that need to become CRLF. For example, if you are using VSCode, switch the editor to column mode, select a zero-width column along the patch *body* and press "End". The cursors will be placed at the ends of the lines. Now type the chosen character:
+![to-be-cr-lf-Screenshot 2023-11-12 210621](https://github.com/armdevvel/mxe-SHARED/assets/3687635/b13c80ff-d6ff-4b52-aab3-0591c1d6cc68)
+
+Save and close the file. If it's at the intended location of the patch, copy it to a temporary location. Then execute:
+```
+cat <temp-dir>/<patch-name>.patch | tr '~' `cat cr.txt` > src/<patch-name>.patch
+```
+
+(The command line is a little overly verbose for clarity.)
+
+That's it. You have applied CRLF line endings selectively within the patch file.
+
 ## Validity
 
 The information in this article was true as of commit `be76b8b0bf54e9c4d7e3f04ca304c7dba85e8bfe`, as well as down to tag `mxe/7.0.0` and earlier revisions.
