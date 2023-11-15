@@ -4,4 +4,4 @@ Since there are no page categories on Github, this page will serve as a knowledg
 * ["ld.lld: error: undefined symbol: __chkstk or __rt__blahblah"](../wiki/ld.lld:-error:-undefined-symbol:-__chkstk-or-__rt__blahblah)
 * ["Machine type" popup on WSL blocking build]("Machine-type"-popup-on-WSL-blocking-build)
 * [MESSAGETABLE resource issues](MESSAGETABLE-resource-issues)
-* [error: predicated instructions must be in IT block]
+* [predicated instructions must be in IT block](predicated-instructions-must-be-in-IT-block)
