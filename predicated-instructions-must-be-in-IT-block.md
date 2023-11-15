@@ -72,7 +72,7 @@ Test, make sure the error has disappeared and then extract a patch. The patch wi
 
 Make sure the `ITE` instruction being added FOLLOWS the arithmetic generating the conditional flags, i.e. `sub` or `cmp`.
 
-No arithmetic can be predicated upon the condition it _itself_ evaluates. If it is itself predicated (i.e. `cmpge`), it belongs to a _previous_ I-T-E conditional block. If you see a `cmpeq` or `cmpge` in the code, you probably need two distinct "ITE" instructions, one above the CMP and one following it. Unless, of course, it's a smart way of implementing a "while" loop, but then you will see the branch ("goto") and the label in front of the loop body.
+No arithmetic can be predicated upon the condition it _itself_ evaluates. If it is itself predicated (i.e. `cmpge`), it belongs to a _previous_ I-T-E conditional block. If you see a `cmpeq` or `cmpge` in the code, you probably need two distinct "ITE" instructions, one above the CMP and one following it. (Unless, of course, it's a smart way of implementing a "while" loop; but then you will see the branch ("goto") and the label in front of the loop body.)
 
 ## Validity
 
