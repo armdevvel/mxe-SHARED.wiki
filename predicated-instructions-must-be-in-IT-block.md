@@ -10,7 +10,7 @@ Errors in ARM assembly output such as:
 
 ## Analysis
 
-There are two modes of execution on 32-bit ARM: full-width 4-byte instruction word ("ARM proper") and shorter (2-byte) instruction word ("Thumb").
+There are two modes of execution on 32-bit ARM: full-width 4-byte instruction word ("ARM proper") and shorter (2-byte) instruction word ("Thumb"). The [Windows RT toolchain used by Project Rakko](https://github.com/armdevvel/llvm-mingw) produces abbreviated (Thumb) code.
 
 The goal of introducing the Thumb mode was to allow more compact code (and speed up execution due to fewer instruction cache misses) by extracting most common instructions into a "core", lower-footprint basic instruction set and emulating rare corner cases with sequences of two or more such basic instructions.
 
