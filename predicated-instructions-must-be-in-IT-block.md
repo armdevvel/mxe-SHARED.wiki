@@ -32,7 +32,7 @@ The most well-known predicates are:
 * GT (signed "greater then") and its logical negation LE ("less or equal");
 * GE (signed "greater or equal") and its logical negation LT ("less than");
 
-The full list of conditional predicates on ARM, with an explanation how individual status bits are combined into them, is available [here](https://community.arm.com/arm-community-blogs/b/architectures-and-processors-blog/posts/condition-codes-1-condition-flags-and-codes).
+The full list of conditional predicates on ARM, with an explanation how individual status bits are combined into them, is available at: https://community.arm.com/arm-community-blogs/b/architectures-and-processors-blog/posts/condition-codes-1-condition-flags-and-codes
 
 The "full ARM" way to conditionally execute an instruction after evaluating a condition is by prefixing the instruction with an if-condition. Regular, unconditionally executed instructions are in fact predicated with a constant condition that is always true (AL — "execute always").
 
@@ -52,7 +52,7 @@ Unfortunately, the ARM assembler isn't smart enough to generate missing ITE hint
 
 ## Solution
 
-1. Identify a contiguous sequence of instructions based on a single predicate or its direct negation. Remember, EQ is a logical negation of NE, HS of LO,  HI of LS, GE of LT, GT of LE, MI ("minus") of PL ("plus"), VS ("overflow set") of VC ("overflow cleared").
+1. Identify a contiguous sequence of instructions based on a single predicate or its direct negation. [Remember](https://github.com/armdevvel/llvm-mingw), EQ is a logical negation of NE, HS of LO,  HI of LS, GE of LT, GT of LE, MI ("minus") of PL ("plus"), VS ("overflow set") of VC ("overflow cleared").
 
 2. Decide which predicate value will become "THEN" and which will become "ELSE". Typically, for clarity, "THEN" is the predicate of the first instruction in a conditional block. "T" and "E" can interleave, as in the above example. 
 
